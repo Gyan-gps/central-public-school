@@ -1,6 +1,6 @@
 # Central Public School (CPS)
 
-Next.js 16 fullstack-ready website for Central Public School Azamgarh.
+Next.js 16 multi-tenant school website. The apex host shows the group landing page; each branch runs on its own subdomain.
 
 ## Stack
 
@@ -16,43 +16,40 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+## Hosts
 
-## Routes
+| URL | Purpose |
+|-----|---------|
+| http://localhost:3000 | Group landing (all branches) |
+| http://azamgarh.localhost:3000 | Azamgarh school site |
+| http://bhiwandi.localhost:3000 | Bhiwandi school site |
+| http://mubarakpur.localhost:3000 | Mubarakpur school site |
+| http://fariha.localhost:3000 | Fariha school site |
+| http://localhost:3000/admin | Admin placeholder |
+| http://localhost:3000/api/health | API health check |
 
-| Path | Page |
-|------|------|
-| `/` | Multi-branch landing |
-| `/home` | School home (Azamgarh) |
-| `/about` | About |
-| `/principal` | Principal's message |
-| `/founder` | Founder's message |
-| `/vision` | Vision |
-| `/notices` | Notice & Circulars |
-| `/admission` | Admission |
-| `/academics` | Academics |
-| `/admin` | Admin placeholder (later) |
-| `/api/health` | API health check |
+Branch pages (on each subdomain): `/`, `/about`, `/principal`, `/founder`, `/vision`, `/notices`, `/admission`, `/academics`
+
+Modern browsers resolve `*.localhost` to `127.0.0.1` automatically.
 
 ## Project structure
 
 ```
 src/
+  middleware.ts            # Subdomain → /[branch]/... rewrite
   app/
-    (school)/          # School pages with shared footer
-    admin/             # Admin panel (placeholder)
-    api/               # Route handlers
-    layout.tsx
-    page.tsx           # Landing
+    page.tsx               # Apex landing
+    [branch]/             # Per-branch school site
+    admin/
+    api/
   components/
-    layout/            # Header, footer, hero
-    shared/            # Reusable UI
-    landing|home|...   # Page content
-  data/                # Static content
-  lib/
-    constants/
-    types/
-public/assets/         # Images and icons
+  data/
+  lib/constants/branches.ts
 ```
 
-Admin authentication, CMS, and backend APIs will be added in later phases.
+Configure the apex host in `.env.local`:
+
+```
+NEXT_PUBLIC_ROOT_HOST=localhost:3000
+NEXT_PUBLIC_SITE_PROTOCOL=http
+```

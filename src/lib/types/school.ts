@@ -1,3 +1,5 @@
+import type { BranchSlug } from "@/lib/constants/branches";
+
 export type SchoolRoute =
   | "home"
   | "about"
@@ -9,7 +11,7 @@ export type SchoolRoute =
   | "academics";
 
 export type NavigationItem = {
-  href: `/${SchoolRoute}`;
+  href: "/" | `/${Exclude<SchoolRoute, "home">}`;
   label: string;
   route: SchoolRoute;
 };
@@ -34,7 +36,6 @@ export type AcademicStream = {
 
 export type SchoolBranch = {
   name: string;
-  slug: string;
+  slug: BranchSlug;
   description: string;
-  href: string | null;
 };

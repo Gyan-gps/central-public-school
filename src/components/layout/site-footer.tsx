@@ -10,7 +10,11 @@ const SOCIAL_ICONS = [
   "f30c8.svg",
 ] as const;
 
-export function SiteFooter() {
+type SiteFooterProps = {
+  branchName?: string;
+};
+
+export function SiteFooter({ branchName }: SiteFooterProps) {
   const phoneHref = `tel:${SCHOOL_CONTACT.phone.replace(/-/g, "")}`;
 
   return (
@@ -20,7 +24,11 @@ export function SiteFooter() {
           <img src={assetPath("fbb6e.png")} alt="" />
           <div>
             <strong>Central Public School</strong>
-            <span>Affiliated to CBSE (10+2), Delhi</span>
+            <span>
+              {branchName
+                ? `${branchName} · Affiliated to CBSE (10+2), Delhi`
+                : "Affiliated to CBSE (10+2), Delhi"}
+            </span>
           </div>
         </div>
       </div>
@@ -28,28 +36,28 @@ export function SiteFooter() {
         <div>
           <h3>School</h3>
           <Link href="/about">About Us</Link>
-          <Link href="/home">Faculty</Link>
+          <Link href="/">Faculty</Link>
           <Link href="/about">Affiliation</Link>
-          <Link href="/home">SMC</Link>
-          <Link href="/home">Working With Us</Link>
+          <Link href="/">SMC</Link>
+          <Link href="/">Working With Us</Link>
         </div>
         <div>
           <h3>Admissions</h3>
           <Link href="/admission">Admission</Link>
-          <Link href="/home">Student</Link>
+          <Link href="/">Student</Link>
           <Link href="/academics">Vocational Courses</Link>
-          <Link href="/home">TC</Link>
+          <Link href="/">TC</Link>
           <Link href="/admission">Fee Structure</Link>
-          <Link href="/home">Self Certification</Link>
+          <Link href="/">Self Certification</Link>
         </div>
         <div>
           <h3>Our communities</h3>
-          <Link href="/home">Transport</Link>
-          <Link href="/home">Grievances</Link>
-          <Link href="/home">List of Candidates</Link>
+          <Link href="/">Transport</Link>
+          <Link href="/">Grievances</Link>
+          <Link href="/">List of Candidates</Link>
           <Link href="/notices">Notice &amp; Circulars</Link>
           <Link href="/admission">School Rules &amp; Regulations</Link>
-          <Link href="/home">Mandatory Public Disclosure</Link>
+          <Link href="/">Mandatory Public Disclosure</Link>
         </div>
         <div>
           <h3>Contact</h3>

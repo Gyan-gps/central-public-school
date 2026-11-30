@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ParentHeader } from "@/components/layout/parent-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ContactForm } from "@/components/shared/contact-form";
@@ -10,6 +9,7 @@ import {
   values,
 } from "@/data/landing";
 import { assetPath } from "@/lib/constants/assets";
+import { getBranchSiteUrl } from "@/lib/constants/branches";
 
 function BranchContent({
   name,
@@ -50,7 +50,10 @@ export function ParentLanding() {
             </div>
             <div className="parent-notice-list">
               {parentNotices.map(([day, title]) => (
-                <Link href="/notices" key={`${day}-${title}`}>
+                <a
+                  href={getBranchSiteUrl("azamgarh", "/notices")}
+                  key={`${day}-${title}`}
+                >
                   <span>
                     <strong>{day}</strong>
                     <small>2024</small>
@@ -59,7 +62,7 @@ export function ParentLanding() {
                     <strong>{title}</strong>
                     <small>Academics</small>
                   </div>
-                </Link>
+                </a>
               ))}
             </div>
           </aside>
@@ -69,30 +72,18 @@ export function ParentLanding() {
           <div className="container">
             <h2>Our Branches</h2>
             <div className="branch-grid">
-              {branches.map((branch) =>
-                branch.href ? (
-                  <Link
-                    className={`branch-card ${branch.slug}`}
-                    href={branch.href}
-                    key={branch.name}
-                  >
-                    <BranchContent
-                      name={branch.name}
-                      description={branch.description}
-                    />
-                  </Link>
-                ) : (
-                  <article
-                    className={`branch-card ${branch.slug}`}
-                    key={branch.name}
-                  >
-                    <BranchContent
-                      name={branch.name}
-                      description={branch.description}
-                    />
-                  </article>
-                ),
-              )}
+              {branches.map((branch) => (
+                <a
+                  className={`branch-card ${branch.slug}`}
+                  href={getBranchSiteUrl(branch.slug)}
+                  key={branch.name}
+                >
+                  <BranchContent
+                    name={branch.name}
+                    description={branch.description}
+                  />
+                </a>
+              ))}
             </div>
           </div>
         </section>
@@ -165,7 +156,7 @@ export function ParentLanding() {
                 in its sprawling campus of more than two acres having its own
                 building at Jafarpur, Near Kanshiram Awas Colony, Azamgarh.
               </p>
-              <Link href="/founder">Read More</Link>
+              <a href={getBranchSiteUrl("azamgarh", "/founder")}>Read More</a>
             </div>
           </div>
         </section>

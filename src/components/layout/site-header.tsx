@@ -9,22 +9,30 @@ import type { SchoolRoute } from "@/lib/types/school";
 
 type SiteHeaderProps = {
   activeRoute: SchoolRoute;
+  branchName?: string;
 };
 
-export function SiteHeader({ activeRoute }: SiteHeaderProps) {
+export function SiteHeader({ activeRoute, branchName }: SiteHeaderProps) {
   const [open, setOpen] = useState(false);
   const phoneHref = `tel:${SCHOOL_CONTACT.phone.replace(/-/g, "")}`;
+  const brandLabel = branchName
+    ? `Central Public School ${branchName}`
+    : "Central Public School";
 
   return (
     <>
       <AnnouncementBar />
       <header className="site-header">
         <div className="container brand-row">
-          <Link className="brand" href="/home" aria-label="Central Public School home">
+          <Link className="brand" href="/" aria-label={`${brandLabel} home`}>
             <img src={assetPath("fbb6e.png")} alt="" />
             <span>
               <strong>Central Public School</strong>
-              <small>Affiliated to CBSE (10+2), Delhi</small>
+              <small>
+                {branchName
+                  ? `${branchName} · Affiliated to CBSE (10+2), Delhi`
+                  : "Affiliated to CBSE (10+2), Delhi"}
+              </small>
             </span>
           </Link>
           <div className="header-actions">
@@ -35,7 +43,7 @@ export function SiteHeader({ activeRoute }: SiteHeaderProps) {
               <a href={phoneHref}>Call: {SCHOOL_CONTACT.phone}</a>
             </div>
             <div className="header-buttons">
-              <Link className="verify" href="/home">
+              <Link className="verify" href="/">
                 TC Verification
               </Link>
               <Link className="admit" href="/admission">

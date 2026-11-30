@@ -4,10 +4,15 @@ import type { SchoolRoute } from "@/lib/types/school";
 
 type PageHeroProps = {
   route: SchoolRoute;
+  branchName?: string;
 };
 
-export function PageHero({ route }: PageHeroProps) {
+export function PageHero({ route, branchName }: PageHeroProps) {
   const copy = PAGE_TITLES[route];
+  const title =
+    route === "home" && branchName
+      ? `Central Public School ${branchName}`
+      : copy.title;
 
   return (
     <section
@@ -20,7 +25,7 @@ export function PageHero({ route }: PageHeroProps) {
       <div className="hero-overlay" />
       <div className="container hero-copy">
         <span>{copy.eyebrow}</span>
-        <h1>{copy.title}</h1>
+        <h1>{title}</h1>
         {route !== "home" && <p>{copy.summary}</p>}
       </div>
     </section>

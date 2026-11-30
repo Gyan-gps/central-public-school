@@ -84,7 +84,7 @@ button { cursor: pointer; }
 .branches-section h2 { margin: 0 0 14px; font-family: 'Inter:Semi Bold', sans-serif; font-size: 18px; }
 .branch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .branch-card { display: flex; min-width: 0; flex-direction: column; gap: 5px; padding: 10px 16px; border: 1px solid rgba(160,160,160,.78); border-radius: 12px; color: var(--ink); text-align: left; }
-button.branch-card { cursor: pointer; }
+a.branch-card, button.branch-card { cursor: pointer; text-decoration: none; }
 .branch-card.azamgarh { background: rgba(255,229,229,.4); }
 .branch-card.bhiwandi { background: rgba(211,245,208,.4); }
 .branch-card.mubarakpur { background: rgba(212,237,254,.4); }
@@ -94,7 +94,7 @@ button.branch-card { cursor: pointer; }
 .branch-card > div span { padding: 6px 10px; border-radius: 40px; background: rgba(255,255,255,.58); font-size: 12px; }
 .branch-card p { margin: 0; font-size: 14px; line-height: 1.35; }
 .branch-card small { align-self: flex-end; color: var(--teal); font-family: 'Inter:Semi Bold', sans-serif; }
-button.branch-card:hover { border-color: var(--teal); box-shadow: 0 8px 20px rgba(6,123,166,.15); transform: translateY(-2px); }
+a.branch-card:hover, button.branch-card:hover { border-color: var(--teal); box-shadow: 0 8px 20px rgba(6,123,166,.15); transform: translateY(-2px); }
 .parent-legacy { padding: 78px 0 44px; }
 .legacy-grid { display: grid; grid-template-columns: 1fr 470px; align-items: center; gap: 80px; }
 .legacy-grid h2, .parent-founder h2 { margin: 0 0 22px; font-family: 'Inter:Bold', sans-serif; font-size: 30px; }

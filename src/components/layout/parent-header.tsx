@@ -1,10 +1,12 @@
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { assetPath } from "@/lib/constants/assets";
+import { getBranchSiteUrl } from "@/lib/constants/branches";
 import { SCHOOL_CONTACT } from "@/lib/constants/navigation";
-import Link from "next/link";
 
 export function ParentHeader() {
   const phoneHref = `tel:${SCHOOL_CONTACT.phone.replace(/-/g, "")}`;
+  const azamgarhHome = getBranchSiteUrl("azamgarh");
+  const azamgarhAdmission = getBranchSiteUrl("azamgarh", "/admission");
 
   return (
     <>
@@ -26,12 +28,12 @@ export function ParentHeader() {
               <a href={phoneHref}>Call: {SCHOOL_CONTACT.phone}</a>
             </div>
             <div className="header-buttons">
-              <Link className="verify" href="/home">
+              <a className="verify" href={azamgarhHome}>
                 TC Verification
-              </Link>
-              <Link className="admit" href="/admission">
+              </a>
+              <a className="admit" href={azamgarhAdmission}>
                 Admission Info
-              </Link>
+              </a>
               <a className="contact" href="#parent-contact">
                 Contact Us
               </a>

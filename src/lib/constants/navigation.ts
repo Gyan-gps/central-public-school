@@ -1,7 +1,7 @@
 import type { NavigationItem, PageTitle, SchoolRoute } from "@/lib/types/school";
 
 export const SCHOOL_NAVIGATION: NavigationItem[] = [
-  { route: "home", href: "/home", label: "Home" },
+  { route: "home", href: "/", label: "Home" },
   { route: "about", href: "/about", label: "About Us" },
   { route: "founder", href: "/founder", label: "Founder's Message" },
   { route: "principal", href: "/principal", label: "Principal's Message" },
