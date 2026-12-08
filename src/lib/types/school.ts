@@ -37,5 +37,6 @@ export type AcademicStream = {
 export type SchoolBranch = {
   name: string;
   slug: BranchSlug;
-  description: string;
+  affiliation: string;
+  location: string;
 };

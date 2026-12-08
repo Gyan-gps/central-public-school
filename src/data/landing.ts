@@ -4,22 +4,26 @@ export const branches: SchoolBranch[] = [
   {
     name: "Azamgarh",
     slug: "azamgarh",
-    description: "Affiliated to CBSE, New Delhi Jafarpur, Azamgarh",
+    affiliation: "Affiliated to C.B.S.E. (10+2) New Delhi",
+    location: "Jafarpur, Azamgarh",
   },
   {
     name: "Bhiwandi",
     slug: "bhiwandi",
-    description: "Affiliated to CBSE, New Delhi Jafarpur, Azamgarh",
+    affiliation: "Affiliated to C.B.S.E. (10+2) New Delhi",
+    location: "Bhiwandi, Maharashtra",
   },
   {
     name: "Mubarakpur",
     slug: "mubarakpur",
-    description: "Affiliated to CBSE, New Delhi Jafarpur, Azamgarh",
+    affiliation: "Affiliated to C.B.S.E. (10+2) New Delhi",
+    location: "Mubarakpur, Azamgarh",
   },
   {
     name: "Phariha",
     slug: "phariha",
-    description: "Affiliated to CBSE, New Delhi Jafarpur, Azamgarh",
+    affiliation: "Affiliated to C.B.S.E. (10+2) New Delhi",
+    location: "Phariha, Azamgarh",
   },
 ];
 

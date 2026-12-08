@@ -12,20 +12,17 @@ import { assetPath } from "@/lib/constants/assets";
 import { getBranchSiteUrl } from "@/lib/constants/branches";
 
 function BranchContent({
-  name,
-  description,
+  affiliation,
+  location,
 }: {
-  name: string;
-  description: string;
+  affiliation: string;
+  location: string;
 }) {
   return (
     <>
-      <div>
-        <strong>Central Public School</strong>
-        <span>{name}</span>
-      </div>
-      <p>{description}</p>
-      <small>Visit Website</small>
+      <strong>Central Public School</strong>
+      <p>{affiliation}</p>
+      <p>{location}</p>
     </>
   );
 }
@@ -79,8 +76,8 @@ export function ParentLanding() {
                   key={branch.name}
                 >
                   <BranchContent
-                    name={branch.name}
-                    description={branch.description}
+                    affiliation={branch.affiliation}
+                    location={branch.location}
                   />
                 </a>
               ))}
