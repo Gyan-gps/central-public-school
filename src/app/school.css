@@ -88,7 +88,7 @@ a.branch-card, button.branch-card { cursor: pointer; text-decoration: none; }
 .branch-card.azamgarh { background: rgba(255,229,229,.4); }
 .branch-card.bhiwandi { background: rgba(211,245,208,.4); }
 .branch-card.mubarakpur { background: rgba(212,237,254,.4); }
-.branch-card.fariha { background: rgba(245,212,254,.4); }
+.branch-card.phariha { background: rgba(245,212,254,.4); }
 .branch-card > div { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
 .branch-card > div strong { font-family: 'Inter:Semi Bold', sans-serif; font-size: 16px; }
 .branch-card > div span { padding: 6px 10px; border-radius: 40px; background: rgba(255,255,255,.58); font-size: 12px; }

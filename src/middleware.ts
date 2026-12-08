@@ -1,5 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getBranchSlugFromHost, getRootHost, getSiteProtocol } from "@/lib/constants/branches";
+import {
+  getApexSiteUrl,
+  getBranchSlugFromHost,
+} from "@/lib/constants/branches";
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -12,7 +15,7 @@ export function middleware(request: NextRequest) {
   // Keep admin + API on the apex host only.
   if (pathname.startsWith("/admin") || pathname.startsWith("/api")) {
     return NextResponse.redirect(
-      new URL(`${getSiteProtocol()}://${getRootHost()}${pathname}${request.nextUrl.search}`),
+      new URL(`${getApexSiteUrl(pathname)}${request.nextUrl.search}`),
     );
   }
 
