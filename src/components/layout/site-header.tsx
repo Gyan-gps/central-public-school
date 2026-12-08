@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
+import { BrandName } from "@/components/layout/brand-name";
 import { assetPath } from "@/lib/constants/assets";
 import { SCHOOL_CONTACT, SCHOOL_NAVIGATION } from "@/lib/constants/navigation";
 import type { SchoolRoute } from "@/lib/types/school";
@@ -26,14 +27,13 @@ export function SiteHeader({ activeRoute, branchName }: SiteHeaderProps) {
         <div className="container brand-row">
           <Link className="brand" href="/" aria-label={`${brandLabel} home`}>
             <img src={assetPath("fbb6e.png")} alt="" />
-            <span>
-              <strong>Central Public School</strong>
-              <small>
-                {branchName
+            <BrandName
+              subtitle={
+                branchName
                   ? `${branchName} · Affiliated to CBSE (10+2), Delhi`
-                  : "Affiliated to CBSE (10+2), Delhi"}
-              </small>
-            </span>
+                  : "Affiliated to CBSE (10+2), Delhi"
+              }
+            />
           </Link>
           <div className="header-actions">
             <div className="header-contact">

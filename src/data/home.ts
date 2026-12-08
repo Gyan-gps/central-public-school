@@ -28,17 +28,6 @@ export const homeValues: [title: string, text: string][] = [
   ],
 ];
 
-export const homeTeachers = [
-  "4d81c.png",
-  "305c2.png",
-  "f1434.png",
-  "0d25c.png",
-  "4d81c.png",
-  "305c2.png",
-  "f1434.png",
-  "0d25c.png",
-];
-
 export const homeToppers: [image: string, name: string, score: string][] = [
   ["01b34.png", "Sandhya Sharma", "98.5%"],
   ["1b5a2.png", "Aarav Mehta", "95.0%"],

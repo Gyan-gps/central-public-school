@@ -33,7 +33,6 @@ export const parentNotices: [day: string, title: string][] = [
   ["09", "State Board 400 & Above"],
   ["10", "Scholarship Examination"],
   ["11", "Admissions Open 2025"],
-  ["12", "Annual Sports Meet"],
 ];
 
 export const values: [title: string, text: string][] = [

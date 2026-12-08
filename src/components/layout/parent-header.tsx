@@ -1,4 +1,5 @@
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
+import { BrandName } from "@/components/layout/brand-name";
 import { assetPath } from "@/lib/constants/assets";
 import { getBranchSiteUrl } from "@/lib/constants/branches";
 import { SCHOOL_CONTACT } from "@/lib/constants/navigation";
@@ -14,11 +15,8 @@ export function ParentHeader() {
       <header className="site-header parent-header">
         <div className="container brand-row">
           <div className="brand">
-            <img src={assetPath("fbb6e.png")} alt="" />
-            <span>
-              <strong>Central Public School</strong>
-              <small>Affiliated to CBSE (10+2), Delhi</small>
-            </span>
+            <img src={assetPath("fbb6e.png")} alt="Central Public School logo" />
+            <BrandName subtitle="Affiliated to CBSE (10+2), Delhi" />
           </div>
           <div className="header-actions">
             <div className="header-contact">
@@ -29,13 +27,16 @@ export function ParentHeader() {
             </div>
             <div className="header-buttons">
               <a className="verify" href={azamgarhHome}>
-                TC Verification
+                <span className="label-full">TC Verification</span>
+                <span className="label-short">TC</span>
               </a>
               <a className="admit" href={azamgarhAdmission}>
-                Admission Info
+                <span className="label-full">Admission Info</span>
+                <span className="label-short">Info</span>
               </a>
               <a className="contact" href="#parent-contact">
-                Contact Us
+                <span className="label-full">Contact Us</span>
+                <span className="label-short">Contact</span>
               </a>
             </div>
           </div>

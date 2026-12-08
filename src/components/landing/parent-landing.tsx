@@ -38,13 +38,7 @@ export function ParentLanding() {
             alt="Central Public School students and staff"
           />
           <aside className="parent-notices">
-            <div className="parent-notice-title">
-              <div>
-                <span>Latest</span>
-                <strong>Latest Notice &amp; Circulars</strong>
-              </div>
-              <small>{parentNotices.length} notices</small>
-            </div>
+            <h2 className="parent-notice-title">Latest Notice &amp; Circulars</h2>
             <div className="parent-notice-list">
               {parentNotices.map(([day, title]) => (
                 <a

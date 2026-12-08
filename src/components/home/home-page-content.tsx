@@ -6,7 +6,6 @@ import { ContactForm } from "@/components/shared/contact-form";
 import {
   homeActivities,
   homeNotices,
-  homeTeachers,
   homeToppers,
   homeValues,
 } from "@/data/home";
@@ -97,26 +96,6 @@ export function HomePageContent() {
                 Read More
               </button>
             </div>
-          </div>
-        </div>
-      </section>
-      <section className="teachers-section">
-        <div className="container">
-          <h2>Respected Teachers</h2>
-          <p>
-            We&apos;re a group of passionate individuals—designers, strategists,
-            and builders—united by a shared vision and a drive to create
-            purposeful, human-centered experiences. Each of us brings a unique
-            voice to the table, and together, we make it all happen.
-          </p>
-          <div className="teacher-grid">
-            {homeTeachers.map((image, index) => (
-              <img
-                src={assetPath(image)}
-                alt={`Central Public School teacher ${index + 1}`}
-                key={`${image}-${index}`}
-              />
-            ))}
           </div>
         </div>
       </section>
