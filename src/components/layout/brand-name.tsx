@@ -12,7 +12,7 @@ export function BrandName({
   subtitle,
 }: BrandNameProps) {
   const wrapRef = useRef<HTMLSpanElement>(null);
-  const titleRef = useRef<HTMLStrongElement>(null);
+  const titleRef = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
     const wrap = wrapRef.current;
