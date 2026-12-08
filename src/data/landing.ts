@@ -1,3 +1,4 @@
+import { BRANCH_THEMES } from "@/lib/constants/branches";
 import type { SchoolBranch } from "@/lib/types/school";
 
 export const branches: SchoolBranch[] = [
@@ -6,24 +7,28 @@ export const branches: SchoolBranch[] = [
     slug: "azamgarh",
     affiliation: "Affiliated to C.B.S.E. (10+2) New Delhi",
     location: "Jafarpur, Azamgarh",
+    theme: BRANCH_THEMES.azamgarh,
   },
   {
     name: "Bhiwandi",
     slug: "bhiwandi",
     affiliation: "Affiliated to C.B.S.E. (10+2) New Delhi",
     location: "Bhiwandi, Maharashtra",
+    theme: BRANCH_THEMES.bhiwandi,
   },
   {
     name: "Mubarakpur",
     slug: "mubarakpur",
     affiliation: "Affiliated to C.B.S.E. (10+2) New Delhi",
     location: "Mubarakpur, Azamgarh",
+    theme: BRANCH_THEMES.mubarakpur,
   },
   {
     name: "Phariha",
     slug: "phariha",
     affiliation: "Affiliated to C.B.S.E. (10+2) New Delhi",
     location: "Phariha, Azamgarh",
+    theme: BRANCH_THEMES.phariha,
   },
 ];
 

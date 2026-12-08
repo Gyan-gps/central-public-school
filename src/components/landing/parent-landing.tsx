@@ -62,12 +62,17 @@ export function ParentLanding() {
         <section className="branches-section">
           <div className="container">
             <h2>Our Branches</h2>
-            <div className="branch-grid">
+            <div className="branch-grid grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
               {branches.map((branch) => (
                 <a
-                  className={`branch-card ${branch.slug}`}
+                  className="branch-card flex min-w-0 flex-col items-center justify-center gap-1 rounded-[14px] border border-[#d1d1d1] px-[18px] py-[22px] text-center text-[#1a1a4b] no-underline transition hover:-translate-y-0.5 hover:border-[color:var(--branch-primary)] hover:shadow-[0_8px_20px_rgba(0,0,0,0.12)]"
                   href={getBranchSiteUrl(branch.slug)}
                   key={branch.name}
+                  style={{
+                    backgroundColor: branch.theme.card,
+                    ["--branch-primary" as string]: branch.theme.primary,
+                  }}
+                  target="_blank"
                 >
                   <BranchContent
                     affiliation={branch.affiliation}

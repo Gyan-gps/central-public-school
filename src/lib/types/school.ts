@@ -1,4 +1,4 @@
-import type { BranchSlug } from "@/lib/constants/branches";
+import type { BranchSlug, BranchTheme } from "@/lib/constants/branches";
 
 export type SchoolRoute =
   | "home"
@@ -39,4 +39,5 @@ export type SchoolBranch = {
   slug: BranchSlug;
   affiliation: string;
   location: string;
+  theme: BranchTheme;
 };
